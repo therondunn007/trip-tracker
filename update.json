@@ -1,1 +1,1 @@
-{"versionCode":14,"versionName":"1.13","apkUrl":"https://github.com/therondunn007/trip-tracker/releases/latest/download/trip-tracker.apk","notes":"Destination distance label stays above the pin, parks bottom-right when you scroll away, returns when pin is back in view."}
+{"versionCode":15,"versionName":"1.14","apkUrl":"https://github.com/therondunn007/trip-tracker/releases/latest/download/trip-tracker.apk","notes":"More accurate real-time speed: GPS and motion sensors work together, faster mph response, clean zero when stopped."}
