@@ -1,1 +1,1 @@
-{"versionCode":15,"versionName":"1.14","apkUrl":"https://github.com/therondunn007/trip-tracker/releases/latest/download/trip-tracker.apk","notes":"More accurate real-time speed: GPS and motion sensors work together, faster mph response, clean zero when stopped."}
+{"versionCode":16,"versionName":"1.15","apkUrl":"https://github.com/therondunn007/trip-tracker/releases/latest/download/trip-tracker.apk","notes":"Crash fix for v1.14 — install before tapping Start watching. Sensor speed fusion with GPS fallback."}
