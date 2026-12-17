@@ -1,1 +1,1 @@
-{"versionCode":18,"versionName":"1.17","apkUrl":"https://github.com/therondunn007/trip-tracker/releases/latest/download/trip-tracker.apk","notes":"Auto-stop fixed (brief speed spikes no longer reset the 5-minute timer) with live countdown; moving average and overall average both shown."}
+{"versionCode":19,"versionName":"1.18","apkUrl":"https://github.com/therondunn007/trip-tracker/releases/latest/download/trip-tracker.apk","notes":"Red stop dots now catch traffic-light stops, including on saved trips."}
