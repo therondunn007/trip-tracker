@@ -1,1 +1,1 @@
-{"versionCode":17,"versionName":"1.16","apkUrl":"https://github.com/therondunn007/trip-tracker/releases/latest/download/trip-tracker.apk","notes":"Map auto-centers on you when GPS locks after Start watching — no need to tap Me."}
+{"versionCode":18,"versionName":"1.17","apkUrl":"https://github.com/therondunn007/trip-tracker/releases/latest/download/trip-tracker.apk","notes":"Auto-stop fixed (brief speed spikes no longer reset the 5-minute timer) with live countdown; moving average and overall average both shown."}
