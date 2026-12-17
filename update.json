@@ -1,1 +1,1 @@
-{"versionCode":16,"versionName":"1.15","apkUrl":"https://github.com/therondunn007/trip-tracker/releases/latest/download/trip-tracker.apk","notes":"Crash fix for v1.14 — install before tapping Start watching. Sensor speed fusion with GPS fallback."}
+{"versionCode":17,"versionName":"1.16","apkUrl":"https://github.com/therondunn007/trip-tracker/releases/latest/download/trip-tracker.apk","notes":"Map auto-centers on you when GPS locks after Start watching — no need to tap Me."}
