@@ -12,7 +12,7 @@ Tests: `jvm-test/TestMain.kt` against `TripLogic.kt` + `UpdateCheck.kt`.
 ## Features
 
 - Big mph readout, trip distance/time, avg/max speed, GPS accuracy.
-- Auto-start at ≥5 mph, auto-stop/save after 5 continuous minutes below
+- Auto-start after ≥5 mph sustained 10 seconds, auto-stop/save after 5 continuous minutes below
   5 mph (timer resets if moving again); manual Start/Stop too.
 - Foreground service (location type) + partial wake lock + persistent
   notification: keeps recording screen-off while armed. Stop watching or
@@ -29,6 +29,13 @@ Tests: `jvm-test/TestMain.kt` against `TripLogic.kt` + `UpdateCheck.kt`.
   Share (summary + Maps link), GPX export via save picker.
 - In-app replay player: map as video, 🚲 along route, scrub bar,
   restart/±10s, play/pause, 1×/4×/16×/60×, zoom buttons, live stats.
+- Map gestures (v1.10): pinch to zoom (smooth fractional 12–20, focal,
+  persisted), one-finger drag to pan (pauses auto-follow; ⌖ Me / ⌖ Bike
+  resumes), long-press drops/moves a checkered finish-flag destination
+  pin, long-press directly on the pin removes it (only there). Pin
+  persists across opens, but Start watching clears any old pin
+  (v1.19); a pin dropped after arming stays. Straight-line distance
+  shown. Replay map gestures too.
 - Folded cover screen (~344dp) stacked/simple; unfolded side-by-side.
 
 ## Auto-update (v1.9+)
@@ -65,6 +72,7 @@ that setting. Trips, settings, and the downloaded map survive updates.
 
 ## Version history (recent)
 
+- v1.10 (code 11): pinch zoom, drag pan, checkered destination pin.
 - v1.9 (code 10): in-app auto-update check + one-tap install banner.
 - v1.8 (code 9): bicycle marker stays upright, never rotates.
 - v1.7 (code 8): zoom numbers off buttons (level on map badge only).
