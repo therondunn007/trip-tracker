@@ -1,1 +1,1 @@
-{"versionCode":19,"versionName":"1.18","apkUrl":"https://github.com/therondunn007/trip-tracker/releases/latest/download/trip-tracker.apk","notes":"Red stop dots now catch traffic-light stops, including on saved trips."}
+{"apkUrl":"https://github.com/therondunn007/trip-tracker/releases/latest/download/trip-tracker.apk","notes":"Start watching now clears any old checkered destination pin, so a stale finish pin never carries into the next ride. A pin you drop after arming stays put.","versionCode":20,"versionName":"1.19"}
