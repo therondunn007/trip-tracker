@@ -72,6 +72,9 @@ that setting. Trips, settings, and the downloaded map survive updates.
 
 ## Version history (recent)
 
+- v1.20 (code 21): saved trip + odometer appear immediately when a trip
+  stops while the app is open (version-counter refresh gate).
+
 - v1.10 (code 11): pinch zoom, drag pan, checkered destination pin.
 - v1.9 (code 10): in-app auto-update check + one-tap install banner.
 - v1.8 (code 9): bicycle marker stays upright, never rotates.
