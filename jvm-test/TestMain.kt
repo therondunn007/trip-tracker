@@ -464,5 +464,22 @@ fun main() {
         check("autocenter pre-arm stale no", !AutoCenter.shouldCenter(false, 30.2, 12f, now - 60_000, now - 5000, now))
         check("autocenter no fix no", !AutoCenter.shouldCenter(false, Double.NaN, 12f, now, now - 5000, now))
     }
+    // ---- v1.20 saved-trip list refresh gate ----
+    run {
+        val gate = HistoryRefreshGate()
+        check("history first refresh loads", gate.shouldRefresh(0L))
+        check("history no reload when version unchanged (ticker)",
+            !gate.shouldRefresh(0L) && !gate.shouldRefresh(0L))
+        check("history reloads after a save bumps version", gate.shouldRefresh(1L))
+        check("history no second reload for same save", !gate.shouldRefresh(1L))
+        check("history reloads after next save", gate.shouldRefresh(2L))
+        // Explicit reload (onResume/toggle/delete/weight) syncs the gate
+        // so the ticker does not reload the same state again.
+        gate.markSeen(5L)
+        check("history explicit reload syncs gate", !gate.shouldRefresh(5L))
+        check("history save after explicit reload still refreshes", gate.shouldRefresh(6L))
+        // Fold/unfold recreates the activity with a fresh gate: reloads.
+        check("history fresh screen reloads", HistoryRefreshGate().shouldRefresh(6L))
+    }
     println("ALL TESTS PASSED")
 }
