@@ -38,6 +38,8 @@ class MainActivity : Activity() {
     private var autoCentered = false
     private var armRequestedMs = 0L
     private var pendingGpx: String? = null
+    /** Reloads saved-trip list only when a trip saves/deletes (v1.20). */
+    private val historyGate = HistoryRefreshGate()
     private lateinit var updateBtn: Button
     private var pendingUpdate: UpdateInfo? = null
     private var updateDownloading = false
@@ -432,6 +434,10 @@ class MainActivity : Activity() {
         }
         mapView.invalidate()
         updatePinStatus()
+        // A trip that just saved (manual/auto stop, Stop watching)
+        // shows at the bottom + odometer updates right away (v1.20).
+        if (::historyBox.isInitialized &&
+            historyGate.shouldRefresh(LiveState.savedTripsVersion)) refreshHistory()
     }
     private fun updatePinStatus() {
         if (!::pinStatusTv.isInitialized) return
@@ -476,6 +482,9 @@ class MainActivity : Activity() {
         getSharedPreferences("settings", MODE_PRIVATE).getBoolean("historyExpanded", false)
 
     private fun refreshHistory() {
+        // Capture before loading: if another trip saves mid-load, the
+        // version moves past this and the next refresh reloads again.
+        historyGate.markSeen(LiveState.savedTripsVersion)
         historyBox.removeAllViews(); olderBox.removeAllViews()
         val trips = TripStore.load(this) // newest first
         odometerTv.text = "Lifetime odometer: %.1f mi  ·  %d trips".format(trips.sumOf { it.first.distanceMiles }, trips.size)

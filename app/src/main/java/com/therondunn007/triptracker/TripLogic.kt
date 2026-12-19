@@ -193,6 +193,28 @@ fun autoPinOnTripEnd(hasPin: Boolean, points: List<RoutePoint>): RoutePoint? =
 fun destinationPinAfterStartWatching(@Suppress("UNUSED_PARAMETER") pin: Pair<Double, Double>?): Pair<Double, Double>? = null
 
 /**
+ * v1.20: decides when the saved-trip list (and lifetime odometer) must
+ * reload. TripStore bumps a version counter on every save/delete; the
+ * 1s UI ticker compares it through this gate instead of re-parsing
+ * trips.json every second. First check always refreshes (fresh screen /
+ * fold-unfold recreate); after that only a changed version refreshes.
+ * A trivial blip that is not saved never bumps the version, so it
+ * causes no spurious reload.
+ */
+class HistoryRefreshGate {
+    private var seenVersion = -1L
+    /** True (once) when [currentVersion] differs from the last seen. */
+    fun shouldRefresh(currentVersion: Long): Boolean {
+        if (currentVersion == seenVersion) return false
+        seenVersion = currentVersion
+        return true
+    }
+    /** Record that the list now reflects [version] (explicit reloads:
+     *  onResume, toggle, delete, weight change). */
+    fun markSeen(version: Long) { seenVersion = version }
+}
+
+/**
  * Speed-gradient trail color (ARGB): stopped/slow = red, trip average =
  * yellow, trip max/best = green, smooth gradient between. Relative to
  * the trip's own speeds so it works for a bike ride or a drive.
